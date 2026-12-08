@@ -13,7 +13,7 @@ export function Leadership() {
             <Reveal>
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-cement">
                 <Image
-                  src="/images/leadership.jpg"
+                  src="/images/management-one.jpeg"
                   alt="Illustrative portrait of a Weyra group executive on a construction site, to be replaced with a photograph of the Managing Director"
                   fill
                   sizes="(min-width: 1024px) 38vw, 100vw"

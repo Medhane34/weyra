@@ -27,7 +27,7 @@ export function AboutSection() {
             <Reveal delay={80}>
               <div className="relative mt-10 aspect-[4/5] w-full overflow-hidden bg-cement">
                 <Image
-                  src="/images/leadership.jpg"
+                  src="/images/management-one.jpeg"
                   alt="Illustrative portrait of a Weyra group executive holding a hard hat on a construction site"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
