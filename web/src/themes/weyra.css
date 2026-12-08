@@ -1,0 +1,191 @@
+/*
+ * Weyra — "Built Ground" theme
+ * Structural editorial system: Swiss grid, material surfaces, hairlines.
+ * Primary brand colour is navy, taken from the Weyra mark, with a gold
+ * secondary used sparingly for rules, numerals and dark-surface labels.
+ */
+
+@theme {
+  /* Typography */
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+
+  /* Palette */
+  --color-ink: #081c38; /* deep navy — body text, dark bands */
+  --color-navy: #0e2a52; /* primary brand navy */
+  --color-slate: #3b4658; /* secondary text */
+  --color-limestone: #f5f2ea; /* paper */
+  --color-chalk: #ffffff;
+  --color-cement: #dcd6c8; /* hairlines, fills */
+  --color-gold: #c49a3f; /* accent on dark surfaces, rules */
+  --color-danger: #a3301c; /* form errors only */
+}
+
+/*
+ * HeroUI variable mapping — light only by design.
+ * Dark treatment is applied sectionally via [data-surface="dark"].
+ */
+:root,
+.light,
+.default,
+[data-theme="weyra"] {
+  color-scheme: light;
+
+  --background: #f5f2ea;
+  --background-secondary: #efeae0;
+  --foreground: #081c38;
+
+  --surface: #ffffff;
+  --surface-foreground: #081c38;
+  --surface-secondary: #f1ede4;
+  --surface-secondary-foreground: #081c38;
+  --surface-tertiary: #eae5da;
+  --surface-tertiary-foreground: #081c38;
+
+  --overlay: #ffffff;
+  --overlay-foreground: #081c38;
+
+  --accent: #0e2a52;
+  --accent-foreground: #ffffff;
+
+  --default: #eae4d8;
+  --default-foreground: #081c38;
+  --muted: #566072;
+
+  --border: #dcd6c8;
+  --separator: #e2ddd2;
+
+  --field-background: #ffffff;
+  --field-foreground: #081c38;
+  --field-placeholder: #7c8492;
+  --field-border: #dcd6c8;
+
+  --focus: #0e2a52;
+  --link: #0e2a52;
+  --scrollbar: #dcd6c8;
+
+  --success: #1e6b4f;
+  --success-foreground: #ffffff;
+  --warning: #c49a3f;
+  --warning-foreground: #081c38;
+  --danger: #a3301c;
+  --danger-foreground: #ffffff;
+  --segment: #ffffff;
+  --segment-foreground: #081c38;
+
+  --radius: 0rem;
+  --field-radius: 0rem;
+
+  --surface-shadow: none;
+  --overlay-shadow: 0 18px 40px -24px rgba(8, 28, 56, 0.35);
+}
+
+/*
+ * Sectional dark band (heroes, governance, footer).
+ * A contrast surface inside the page: it keeps its printed colours in either
+ * theme, so photography, scrims and paper type never invert.
+ */
+[data-surface="dark"] {
+  color-scheme: dark;
+
+  --background: #081c38;
+  --foreground: #f5f2ea;
+
+  --surface: #0f2a4d;
+  --surface-foreground: #f5f2ea;
+  --surface-secondary: #143459;
+  --surface-secondary-foreground: #f5f2ea;
+
+  --accent: #d9ab4a;
+  --accent-foreground: #081c38;
+
+  --default: #1a3a61;
+  --default-foreground: #f5f2ea;
+  --muted: #a9b2c1;
+
+  --border: #2a4a71;
+  --separator: #1a3a61;
+
+  --field-background: #0f2a4d;
+  --field-foreground: #f5f2ea;
+  --field-placeholder: #8d98aa;
+  --focus: #d9ab4a;
+  --link: #d9ab4a;
+  --overlay-shadow: none;
+}
+
+/*
+ * Dark theme.
+ * The palette is inverted at the token level, so every component follows
+ * without a single `dark:` variant: ink becomes type on the page, limestone
+ * becomes the page, chalk the raised surface. Navy is replaced by gold, because
+ * navy type on a dark page disappears.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-ink: #f1ede3;
+  --color-limestone: #061120;
+  --color-chalk: #0c1e36;
+  --color-cement: #23405f;
+  --color-slate: #a8b6c8;
+  --color-navy: #d9ab4a;
+  --color-gold: #d9ab4a;
+
+  --background: #061120;
+  --background-secondary: #081629;
+  --foreground: #f1ede3;
+
+  --surface: #0c1e36;
+  --surface-foreground: #f1ede3;
+  --surface-secondary: #10243d;
+  --surface-secondary-foreground: #f1ede3;
+  --surface-tertiary: #142b46;
+  --surface-tertiary-foreground: #f1ede3;
+
+  --overlay: #0c1e36;
+  --overlay-foreground: #f1ede3;
+
+  --accent: #d9ab4a;
+  --accent-foreground: #061120;
+
+  --default: #142b46;
+  --default-foreground: #f1ede3;
+  --muted: #93a1b4;
+
+  --border: #23405f;
+  --separator: #1a324d;
+
+  --field-background: #0c1e36;
+  --field-foreground: #f1ede3;
+  --field-placeholder: #8493a8;
+  --field-border: #23405f;
+
+  --focus: #d9ab4a;
+  --link: #d9ab4a;
+  --scrollbar: #23405f;
+
+  --surface-shadow: none;
+  --overlay-shadow: none;
+}
+
+/*
+ * Dark bands re-declare the printed palette for their subtree, in either theme.
+ * In the dark theme the band lifts a shade above the page so it still reads as
+ * a raised surface rather than merging into it.
+ */
+[data-surface="dark"] {
+  --color-ink: #081c38;
+  --color-limestone: #f5f2ea;
+  --color-chalk: #ffffff;
+  --color-cement: #dcd6c8;
+  --color-slate: #3b4658;
+  --color-navy: #e8c477;
+  --color-gold: #c49a3f;
+}
+
+[data-theme="dark"] [data-surface="dark"] {
+  --color-ink: #0b213c;
+}
