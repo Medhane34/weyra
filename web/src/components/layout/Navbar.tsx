@@ -25,10 +25,11 @@ export function Navbar() {
             height={323}
             priority
             sizes="96px"
-            className="h-11 w-auto mix-blend-multiply sm:h-12"
+            className="h-11 w-auto bg-white p-1 sm:h-12"
           />
-          <span className="hidden font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-slate sm:inline">
-            Group · East Africa
+          <span className="hidden flex-col gap-1 font-mono text-[0.5rem] uppercase leading-none tracking-[0.28em] text-slate sm:flex">
+            <span>Group</span>
+            <span>East Africa</span>
           </span>
         </Link>
 
