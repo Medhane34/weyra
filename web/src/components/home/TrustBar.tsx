@@ -44,12 +44,6 @@ export function TrustBar() {
           </ul>
         </Reveal>
 
-        <Reveal delay={120}>
-          <p className="mt-10 border-t border-cement pt-5 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.16em] text-slate/70">
-            Figures marked with a dashed underline are pending client
-            verification — see notes on hover.
-          </p>
-        </Reveal>
       </Container>
     </section>
   );

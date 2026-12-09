@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -6,7 +5,6 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
 const navigation = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
@@ -17,29 +15,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-cement bg-limestone">
       <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Weyra Group — home">
-          <Image
-            src="/images/weyra-logo-mark.png"
-            alt="Weyra Group logo"
-            width={402}
-            height={323}
-            sizes="48px"
-            quality={95}
-            priority
-            className="h-9 w-auto sm:h-11"
-          />
-          <span className="flex flex-col gap-1">
-            <span className="font-display text-[1.0625rem] font-semibold leading-none tracking-[0.2em] text-ink">
-              WEYRA
-            </span>
-            <span className="font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-slate">
-              Group · East Africa
-            </span>
+        <Link href="/" className="group flex flex-col gap-1" aria-label="Weyra Group — home">
+          <span className="font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-slate">
+            Group · East Africa
           </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-8">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link

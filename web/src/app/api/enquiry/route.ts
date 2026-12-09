@@ -65,8 +65,90 @@ function fail(error: string, status: number) {
   return NextResponse.json({ ok: false, error }, { status });
 }
 
+/**
+ * Reads an environment value and drops quotes that a dashboard paste can add.
+ * A value like "Weyra Website <onboarding@resend.dev>" is rejected by Resend.
+ */
+function readEnv(name: string): string | undefined {
+  const raw = process.env[name];
+  if (!raw) return undefined;
+  const trimmed = raw.replace(/^\uFEFF/, "").trim();
+  const quote = trimmed[0];
+  const unquoted =
+    trimmed.length > 1 &&
+    (quote === '"' || quote === "'") &&
+    trimmed.endsWith(quote)
+      ? trimmed.slice(1, -1).trim()
+      : trimmed;
+  return unquoted || undefined;
+}
+
+/** Where enquiries go: a comma-separated list is allowed. */
+function recipients(value: string | undefined): string[] {
+  const list = (value ?? FALLBACK_TO)
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => EMAIL_PATTERN.test(entry));
+  return list.length > 0 ? list : [FALLBACK_TO];
+}
+
+type ResendError = {
+  name?: string;
+  message?: string;
+  statusCode?: number | null;
+};
+
+/**
+ * Turns a Resend refusal into a sentence the sender can act on. The raw text
+ * from Resend stays in the function log only.
+ */
+function explainRefusal(error: ResendError): string {
+  const message = (error.message ?? "").toLowerCase();
+  const name = (error.name ?? "").toLowerCase();
+
+  if (
+    message.includes("only send testing emails") ||
+    message.includes("your own email address")
+  ) {
+    return "The sender is still Resend's test address, which can only write to the Resend account owner. Verify weyragroup.com.et at resend.com/domains, then set ENQUIRY_FROM_EMAIL to an address on that domain.";
+  }
+  if (message.includes("domain is not verified") || message.includes("not verified")) {
+    return "The sending domain is not verified in Resend yet. Verify it at resend.com/domains, or set ENQUIRY_FROM_EMAIL to a verified sender.";
+  }
+  if (
+    name.includes("api_key") ||
+    message.includes("api key") ||
+    error.statusCode === 401
+  ) {
+    return "The Resend API key is not valid for this site. Check RESEND_API_KEY in the Vercel settings.";
+  }
+  if (
+    error.statusCode === 429 ||
+    name.includes("rate_limit") ||
+    message.includes("rate limit")
+  ) {
+    return "Too many enquiries just now. Wait a minute and try again.";
+  }
+  if (message.includes("invalid `from`") || message.includes("invalid from")) {
+    return "The sender address in ENQUIRY_FROM_EMAIL is not valid. Use the form Weyra Website <website@weyragroup.com.et>.";
+  }
+  return "The enquiry could not be sent just now.";
+}
+
+/** Opens in a browser to show which delivery settings the live site sees. */
+export async function GET() {
+  const from = readEnv("ENQUIRY_FROM_EMAIL");
+  return NextResponse.json({
+    ok: true,
+    apiKey: readEnv("RESEND_API_KEY") ? "set" : "missing",
+    to: recipients(readEnv("ENQUIRY_TO_EMAIL")),
+    from: from ?? FALLBACK_FROM,
+    usingTestSender: !from || from.includes("resend.dev"),
+  });
+}
+
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = readEnv("RESEND_API_KEY");
   if (!apiKey) {
     console.error("enquiry: RESEND_API_KEY is not set");
     return fail("Email is not configured on this server.", 500);
@@ -111,8 +193,8 @@ export async function POST(request: Request) {
     return fail("Please add a line or two about what you need.", 400);
   }
 
-  const to = process.env.ENQUIRY_TO_EMAIL?.trim() || FALLBACK_TO;
-  const from = process.env.ENQUIRY_FROM_EMAIL?.trim() || FALLBACK_FROM;
+  const to = recipients(readEnv("ENQUIRY_TO_EMAIL"));
+  const from = readEnv("ENQUIRY_FROM_EMAIL") ?? FALLBACK_FROM;
 
   const rows: [string, string][] = [
     ["Name", name],
@@ -162,7 +244,7 @@ export async function POST(request: Request) {
   try {
     const { error } = await resend.emails.send({
       from,
-      to: [to],
+      to,
       replyTo: email,
       subject: `Website enquiry — ${guidance.type} — ${name}`,
       text,
@@ -171,7 +253,7 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("enquiry: Resend rejected the message", error);
-      return fail("The enquiry could not be sent just now.", 502);
+      return fail(explainRefusal(error), 502);
     }
   } catch (caught) {
     console.error("enquiry: send failed", caught);
