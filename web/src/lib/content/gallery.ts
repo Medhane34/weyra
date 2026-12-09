@@ -56,16 +56,8 @@ export const occasions: Occasion[] = [
     date: "Date to confirm",
     place: "Place to confirm",
     summary:
-      "A walk-through with the engineering team on site, and the table talk that closes these visits.",
+      "The table talk that closes these visits, after the walk-through on site.",
     photos: [
-      {
-        src: `${base}/site-walkthrough/site-walkthrough-01.jpeg`,
-        alt: "The team in front of an excavator on the project site",
-      },
-      {
-        src: `${base}/site-walkthrough/site-walkthrough-02.jpeg`,
-        alt: "Two colleagues reading a notebook together beside the plant's white tanks",
-      },
       {
         src: `${base}/site-walkthrough/site-walkthrough-03.jpeg`,
         alt: "Five colleagues photographed together around a restaurant table",
@@ -127,10 +119,6 @@ export const occasions: Occasion[] = [
       {
         src: `${base}/boardroom-briefing/boardroom-briefing-01.jpeg`,
         alt: "Delegates standing at the U-shaped meeting table before the briefing begins",
-      },
-      {
-        src: `${base}/boardroom-briefing/boardroom-briefing-02.jpeg`,
-        alt: "A group photograph of delegates and staff in the meeting room",
       },
       {
         src: `${base}/boardroom-briefing/boardroom-briefing-04.jpeg`,

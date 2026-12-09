@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { contact } from "@/lib/content/home";
@@ -25,13 +26,14 @@ export function Footer() {
       <Container className="py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="flex flex-col gap-2" aria-label="Weyra Group — home">
-              <span className="font-display text-lg font-semibold leading-none tracking-[0.2em]">
-                WEYRA
-              </span>
-              <span className="font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-limestone/60">
-                Group · East Africa
-              </span>
+            <Link href="/" className="inline-block" aria-label="Weyra Group — home">
+              <Image
+                src="/images/weyra-logo-lockup.png"
+                alt="Weyra Engineering and General Trading Ltd"
+                width={538}
+                height={469}
+                className="h-32 w-auto bg-white p-2"
+              />
             </Link>
             <p className="mt-6 font-serif text-xl italic leading-snug text-limestone/90">
               “Making our common dreams real.”
@@ -112,6 +114,17 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-limestone/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-limestone/50">
             © 2026 {contact.company}
+          </p>
+          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-limestone/50">
+            Web design by{" "}
+            <a
+              href="https://aligoo-digital.agency"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-limestone/70 underline decoration-limestone/20 underline-offset-4 transition-colors duration-200 hover:text-gold"
+            >
+              Aligoo
+            </a>
           </p>
         </div>
       </Container>

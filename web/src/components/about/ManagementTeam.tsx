@@ -5,9 +5,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { management } from "@/lib/content/about";
 
 /**
- * The three offices the group's functions report into. Portraits are supplied
- * by the group; where one is still outstanding the plate carries the member's
- * initials rather than a stand-in face.
+ * The three offices the group's functions report into, with the portraits
+ * supplied by the group.
  */
 export function ManagementTeam() {
   return (
@@ -43,27 +42,13 @@ export function ManagementTeam() {
                   data-surface="dark"
                   className="relative aspect-[4/5] overflow-hidden bg-ink"
                 >
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={`${member.name}, ${member.role}`}
-                      fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span
-                        aria-hidden="true"
-                        className="font-display text-[clamp(2.25rem,4vw,3rem)] font-medium leading-none tracking-[-0.04em] text-gold/80"
-                      >
-                        {member.initials}
-                      </span>
-                      <span className="absolute bottom-4 left-5 font-mono text-[0.5rem] uppercase tracking-[0.2em] text-limestone/40">
-                        Portrait pending
-                      </span>
-                    </div>
-                  )}
+                  <Image
+                    src={member.image}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                    className="object-cover"
+                  />
                 </div>
 
                 <p className="mt-5 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-navy">

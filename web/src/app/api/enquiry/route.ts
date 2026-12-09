@@ -5,7 +5,7 @@ import { enquiryGuidance } from "@/lib/content/contact";
 export const runtime = "nodejs";
 
 /** Where enquiries land unless the deployment overrides it. */
-const FALLBACK_TO = "info@weyragroup.com.et";
+const FALLBACK_TO = "weyrainvest@gmail.com";
 
 /**
  * Resend's shared sender, used only until a verified domain exists. It can

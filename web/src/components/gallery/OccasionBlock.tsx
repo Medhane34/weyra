@@ -1,7 +1,6 @@
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { FactPlaceholder } from "@/components/ui/Placeholder";
 import { OccasionGallery } from "@/components/gallery/OccasionGallery";
 import type { Occasion } from "@/lib/content/gallery";
 
@@ -32,9 +31,7 @@ export function OccasionBlock({ occasion, index }: OccasionBlockProps) {
               {occasion.number} — {total} photographs
             </p>
             <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
-              <FactPlaceholder note="Occasion date not yet confirmed by the group.">
-                {occasion.date}
-              </FactPlaceholder>
+              {occasion.date}
             </p>
           </div>
 
@@ -45,9 +42,7 @@ export function OccasionBlock({ occasion, index }: OccasionBlockProps) {
             {occasion.summary}
           </p>
           <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
-            <FactPlaceholder note="Occasion place not yet confirmed by the group.">
-              {occasion.place}
-            </FactPlaceholder>
+            {occasion.place}
           </p>
         </Reveal>
 

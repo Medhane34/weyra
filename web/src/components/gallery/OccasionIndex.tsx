@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/motion/Reveal";
-import { FactPlaceholder } from "@/components/ui/Placeholder";
 import { occasions } from "@/lib/content/gallery";
 
 /**
@@ -50,9 +49,7 @@ export function OccasionIndex() {
                   {occasion.name}
                 </span>
                 <span className="ml-auto font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
-                  <FactPlaceholder note="Occasion date not yet confirmed by the group.">
-                    {occasion.date}
-                  </FactPlaceholder>
+                  {occasion.date}
                   {" · "}
                   {occasion.photos.length} photographs
                 </span>

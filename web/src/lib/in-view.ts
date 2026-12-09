@@ -1,30 +1,46 @@
+/**
+ * Calls `callback` once, as soon as `element` reaches the viewport.
+ *
+ * Uses IntersectionObserver as the source of truth, because the browser fires
+ * it on the first frame after observation — after a reload with a restored
+ * scroll position, after a hash jump, and on every scroll — without waiting on
+ * a timer. A scroll listener stays attached as a backup so a block can never
+ * stay hidden because an observer was quiet.
+ *
+ * Returns a function that cancels the subscription.
+ */
+
 interface PendingElement {
   element: Element;
   reveal: () => void;
 }
 
 const pending = new Set<PendingElement>();
-let timer = 0;
 let listening = false;
+let observer: IntersectionObserver | null = null;
 
 /** Distance inside the viewport at which a block counts as reached. */
 const ENTRY_OFFSET = 40;
 
 function stopListening() {
-  window.removeEventListener("scroll", schedule);
-  window.removeEventListener("resize", schedule);
-  document.removeEventListener("visibilitychange", schedule);
+  observer?.disconnect();
+  observer = null;
+  window.removeEventListener("scroll", check);
+  window.removeEventListener("resize", check);
+  window.removeEventListener("pageshow", check);
+  document.removeEventListener("visibilitychange", check);
   listening = false;
 }
 
-function run() {
-  timer = 0;
+function check() {
   const viewportHeight = window.innerHeight;
 
   pending.forEach((entry) => {
     const rect = entry.element.getBoundingClientRect();
-    if (rect.top < viewportHeight - ENTRY_OFFSET && rect.bottom > 0) {
-      pending.delete(entry);
+    // Anything at or above the entry line counts: a block the reader has
+    // already scrolled past (a fast wheel flick, a restored position, a hash
+    // jump) must never stay hidden behind them.
+    if (rect.top < viewportHeight - ENTRY_OFFSET) {
       entry.reveal();
     }
   });
@@ -32,28 +48,29 @@ function run() {
   if (pending.size === 0) stopListening();
 }
 
-function schedule() {
-  if (timer) return;
-  timer = window.setTimeout(run, 60);
-}
-
 function startListening() {
   if (listening) return;
   listening = true;
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  document.addEventListener("visibilitychange", schedule);
+
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        pending.forEach((candidate) => {
+          if (candidate.element === entry.target) candidate.reveal();
+        });
+      });
+      if (pending.size === 0) stopListening();
+    },
+    { rootMargin: `0px 0px -${ENTRY_OFFSET}px 0px` },
+  );
+
+  window.addEventListener("scroll", check, { passive: true });
+  window.addEventListener("resize", check);
+  window.addEventListener("pageshow", check);
+  document.addEventListener("visibilitychange", check);
 }
 
-/**
- * Calls `callback` once, as soon as `element` reaches the viewport.
- *
- * Deliberately not IntersectionObserver: the callback has to land on the first
- * scroll that brings the block into view, including after a tab regains focus,
- * and content must never stay hidden because an observer was quiet.
- *
- * Returns a function that cancels the subscription.
- */
 export function onEnterView(
   element: Element,
   callback: () => void,
@@ -66,14 +83,16 @@ export function onEnterView(
     },
   };
 
-  const cleanup = () => {
+  function cleanup() {
+    observer?.unobserve(element);
     pending.delete(entry);
     if (pending.size === 0) stopListening();
-  };
+  }
 
   pending.add(entry);
   startListening();
-  schedule();
+  observer?.observe(element);
+  check();
 
   return cleanup;
 }

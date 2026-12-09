@@ -223,8 +223,12 @@ export const contact = {
     "Gabba Road, Kabalagala",
     "Kampala, Uganda",
   ],
-  phones: ["+251 991 897 576", "+251 934 996 020"],
-  phoneHrefs: ["+251991897576", "+251934996020"],
-  whatsapp: "251991897576",
-  emails: ["info@weyragroup.com.et"],
+  phones: ["+1 (431) 668-2854", "+251 93 499 6020", "+1 (416) 274-3264"],
+  phoneHrefs: ["+14316682854", "+251934996020", "+14162743264"],
+  whatsapp: "251934996020",
+  emails: [
+    "weyrainvest@gmail.com",
+    "canbeblessed@gmail.com",
+    "sintayehutesfaye27@gmail.com",
+  ],
 };

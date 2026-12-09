@@ -6,11 +6,12 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { contact } from "@/lib/content/home";
 
 const items = [
-  { number: "01", label: "About the group", href: "/about" },
-  { number: "02", label: "What we deliver", href: "/services" },
-  { number: "03", label: "Selected projects", href: "/projects" },
-  { number: "04", label: "Partnerships", href: "/partnerships" },
-  { number: "05", label: "Contact", href: "/contact" },
+  { number: "01", label: "Home", href: "/" },
+  { number: "02", label: "About the group", href: "/about" },
+  { number: "03", label: "What we deliver", href: "/services" },
+  { number: "04", label: "Selected projects", href: "/projects" },
+  { number: "05", label: "Partnerships", href: "/partnerships" },
+  { number: "06", label: "Contact", href: "/contact" },
 ];
 
 export function MobileMenu() {

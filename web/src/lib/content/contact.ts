@@ -73,24 +73,38 @@ export const channels: Channel[] = [
     label: "Telephone",
     detail: "For anything urgent, or already under discussion.",
     lines: [
-      { text: "+251 991 897 576", href: "tel:+251991897576" },
-      { text: "+251 934 996 020", href: "tel:+251934996020" },
+      { text: "+1 (431) 668-2854", href: "tel:+14316682854" },
+      { text: "+251 93 499 6020", href: "tel:+251934996020" },
+      { text: "+1 (416) 274-3264", href: "tel:+14162743264" },
     ],
-    note: "Ethiopian lines — the Kampala office answers through them.",
+    note: "Ethiopian and North American lines — the Kampala office answers through them.",
   },
   {
     label: "WhatsApp",
     detail: "For site photographs, drawings and quick coordination.",
-    lines: [{ text: "+251 991 897 576", href: "https://wa.me/251991897576" }],
+    lines: [
+      { text: "+251 93 499 6020", href: "https://wa.me/251934996020" },
+    ],
     note: "Opens WhatsApp in a new window.",
   },
   {
     label: "Email",
     detail: "For anything that needs a record and attachments.",
     lines: [
-      { text: "info@weyragroup.com.et", href: "mailto:info@weyragroup.com.et" },
+      {
+        text: "weyrainvest@gmail.com",
+        href: "mailto:weyrainvest@gmail.com",
+      },
+      {
+        text: "canbeblessed@gmail.com",
+        href: "mailto:canbeblessed@gmail.com",
+      },
+      {
+        text: "sintayehutesfaye27@gmail.com",
+        href: "mailto:sintayehutesfaye27@gmail.com",
+      },
     ],
-    note: "One mailbox, routed internally to the right desk.",
+    note: "The office reads all three mailboxes and routes each message to the right desk.",
   },
 ];
 

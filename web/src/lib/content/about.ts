@@ -90,13 +90,12 @@ export const leadership = {
 
 export interface TeamMember {
   number: string;
-  initials: string;
   name: string;
   role: string;
   focus: string;
   body: string;
-  /** Portrait in /public/images/management; omitted until the group supplies one. */
-  image?: string;
+  /** Portrait in /public/images/management. */
+  image: string;
 }
 
 export const management = {
@@ -107,15 +106,14 @@ export const management = {
   members: [
     {
       number: "01",
-      initials: "BM",
       name: "Biniyam Mulugeta",
       role: "Project Managing Director",
       focus: "Delivery & programme control",
       body: "Leads project delivery across the group: scope and programme, site supervision, quality and the reporting that keeps a client, a consultant and a lender on the same schedule.",
+      image: "/images/management/binyam-mulugeta.jpeg",
     },
     {
       number: "02",
-      initials: "YH",
       name: "Yonatan Hailu",
       role: "Finance Manager",
       focus: "Capital, treasury & reporting",
@@ -124,7 +122,6 @@ export const management = {
     },
     {
       number: "03",
-      initials: "BS",
       name: "Biruk Seyoum",
       role: "International Affairs & Director Advisor",
       focus: "International relations & advisory",
