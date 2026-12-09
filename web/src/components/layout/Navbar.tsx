@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -5,6 +6,7 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
 const navigation = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
@@ -15,19 +17,28 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-cement bg-limestone">
       <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="group flex flex-col gap-1" aria-label="Weyra Group — home">
-          <span className="font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-slate">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Weyra Group — home">
+          <Image
+            src="/images/weyra-logo-mark.png"
+            alt="Weyra Engineering and General Trading Ltd"
+            width={402}
+            height={323}
+            priority
+            sizes="96px"
+            className="h-11 w-auto mix-blend-multiply sm:h-12"
+          />
+          <span className="hidden font-mono text-[0.5rem] uppercase leading-none tracking-[0.32em] text-slate sm:inline">
             Group · East Africa
           </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 lg:gap-8">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group relative font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-slate transition-colors duration-200 hover:text-ink"
+                  className="group relative font-mono text-[0.625rem] uppercase tracking-[0.16em] text-slate transition-colors duration-200 hover:text-ink lg:text-[0.6875rem]"
                 >
                   {item.label}
                   <span

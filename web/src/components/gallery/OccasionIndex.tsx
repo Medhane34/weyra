@@ -49,8 +49,13 @@ export function OccasionIndex() {
                   {occasion.name}
                 </span>
                 <span className="ml-auto font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
+                  {/*
+                   * Date hidden from visitors until the group confirms it.
+                   * Delete the comment marks around these lines to show it again.
+                   *
                   {occasion.date}
                   {" · "}
+                  */}
                   {occasion.photos.length} photographs
                 </span>
                 <span

@@ -22,7 +22,15 @@ export function GalleryHero() {
         </Reveal>
         <Reveal delay={160}>
           <p className="mt-8 border-t border-cement pt-4 font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-slate/60">
-            {galleryTotals.occasions} · {galleryTotals.photographs} · {galleryTotals.period}
+            {galleryTotals.occasions} · {galleryTotals.photographs}
+            {/*
+             * The "dates and places to confirm" note is hidden from visitors
+             * until the group confirms them. Delete the comment marks around
+             * these lines to show it again.
+             *
+            {" · "}
+            {galleryTotals.period}
+            */}
           </p>
         </Reveal>
       </Container>

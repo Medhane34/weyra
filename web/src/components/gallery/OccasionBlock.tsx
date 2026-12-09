@@ -30,9 +30,14 @@ export function OccasionBlock({ occasion, index }: OccasionBlockProps) {
             <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-navy">
               {occasion.number} — {total} photographs
             </p>
+            {/*
+             * Date hidden from visitors until the group confirms it.
+             * Delete the comment marks around this block to show it again.
+             *
             <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
               {occasion.date}
             </p>
+            */}
           </div>
 
           <h2 className="mt-5 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
@@ -41,9 +46,14 @@ export function OccasionBlock({ occasion, index }: OccasionBlockProps) {
           <p className="mt-4 max-w-2xl text-[1rem] leading-[1.75] text-slate">
             {occasion.summary}
           </p>
+          {/*
+           * Place hidden from visitors until the group confirms it.
+           * Delete the comment marks around this block to show it again.
+           *
           <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
             {occasion.place}
           </p>
+          */}
         </Reveal>
 
         <Reveal delay={100} className="mt-8 lg:mt-10">
