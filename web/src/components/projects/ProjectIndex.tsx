@@ -319,6 +319,12 @@ export function ProjectIndex() {
                                 </ul>
                               </div>
                               <div className="space-y-6 lg:col-span-5">
+                                {/*
+                                 * Client context block is hidden from visitors
+                                 * until the group confirms the client and
+                                 * programme. Delete the comment marks around
+                                 * this block to show it again.
+                                 *
                                 <div>
                                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.22em] text-navy">
                                     Client context
@@ -335,6 +341,7 @@ export function ProjectIndex() {
                                     )}
                                   </p>
                                 </div>
+                                */}
                                 <div>
                                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.22em] text-navy">
                                     What it left behind
