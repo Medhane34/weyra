@@ -62,8 +62,8 @@ export function PillarIndex() {
               <SectionHeader
                 index="02"
                 eyebrow="What we offer"
-                title="Four pillars. One group behind each."
-                description="Each is a business in its own right. The advantage is what sits behind it: a group that can finance a project, build it, supply the materials and run the land it stands on."
+                title="Five pillars. One group behind each."
+                description="Each is a business in its own right. The advantage is what sits behind it: a group that can study a project, import and export its materials, build it, finance it and run the land it stands on."
               />
             </Reveal>
           </div>
@@ -159,14 +159,11 @@ export function PillarIndex() {
                     </p>
                   </div>
                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-limestone/60">
-                    {String(active + 1).padStart(2, "0")} / 04
+                    {String(active + 1).padStart(2, "0")} /{" "}
+                    {String(pillars.length).padStart(2, "0")}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/60">
-                Illustrative imagery — to be replaced with approved Weyra
-                photography
-              </p>
             </div>
           </div>
         </div>

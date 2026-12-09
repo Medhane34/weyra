@@ -42,10 +42,6 @@ export function LandmarkProject() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-limestone/45">
-                  Illustrative imagery — to be replaced with approved Weyra
-                  photography
-                </figcaption>
               </figure>
             </Reveal>
           </div>

@@ -279,3 +279,21 @@ Convert interested visitors into qualified conversations.
 ---
 
 Would you like me to continue with the **Projects** page next?
+---
+
+## Client feedback — round 1 (implemented)
+
+- **Added pillar 03 — Project Study & Research** (`#research`): demand, technical feasibility, site/environmental/social assessment, cost and financial modelling, procurement strategy, lender packs. New photograph `service-research.jpg`. Positioned before construction because that is the order the work happens in.
+- **Added pillar 07 — Import & Export** (`#import-export`): cement, sugar, seed oils, metals and steel in; coffee, oilseeds and spices out, with documentation and clearance. New photograph `service-import-export.jpg`. Sits beside Bulk Trading & Supply, which keeps the construction-materials contract business.
+- **Project Financing (05) now carries three horizons** rendered as a three-column band: short term (3–12 months, covering award to settlement), medium term (sized to the delivery programme) and long term (asset life, long-tenor lenders). Only the 3–12-month window is client-stated; the medium- and long-term descriptions are structural and should be confirmed if the group works to specific tenors.
+- **Engineering & Construction (04)** now names roads, dams and buildings explicitly, with a new *Dams & water infrastructure* capability and dams added to the works list.
+- Numbering moved to 03–08 for the six pillars; Why Weyra is now 09 and the closing CTA 10. Home page lists all six services, the footer/nav are unchanged, and the contact form gained "Project study & research" and "Import & export" enquiry types with matching routing rows.
+- Images remain illustrative stand-ins and say so beneath each one.
+
+---
+
+## Client feedback — round 2 (implemented)
+
+- The client clarified that **Bulk Trading & Supply was already the import and export service**, so the pillar added in round 1 is removed and the existing one is renamed **Import & Export** (`#import-export`). Its export side now names coffee, oilseeds and spices, with sugar & seed oils and documentation & clearance capabilities; photograph `service-import-export.jpg`.
+- Pillars reordered so Import & Export sits second, immediately after the study stage: 03 Project Study & Research, 04 Import & Export, 05 Engineering & Construction, 06 Project Financing & Consultancy, 07 Agro-Industry & Agriculture. Why Weyra is now 08 and the closing CTA 09.
+- Site is now **five services**, not six: home grid, services hero and index headings, footer capabilities, advantages and page metadata all updated; contact form keeps a single Import & export enquiry type and one routing row.

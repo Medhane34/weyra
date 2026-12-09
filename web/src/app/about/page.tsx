@@ -5,6 +5,7 @@ import { AboutHero } from "@/components/about/AboutHero";
 import { Story } from "@/components/about/Story";
 import { Principles } from "@/components/about/Principles";
 import { Leadership } from "@/components/about/Leadership";
+import { ManagementTeam } from "@/components/about/ManagementTeam";
 import { Structure } from "@/components/about/Structure";
 import { Licenses } from "@/components/about/Licenses";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -32,10 +33,11 @@ export default function AboutPage() {
         <Story />
         <Principles />
         <Leadership />
+        <ManagementTeam />
         <Structure />
         <Licenses />
         <FinalCta
-          eyebrow="07 — Start a conversation"
+          eyebrow="08 — Start a conversation"
           title="Let’s explore what we can build together."
           body="If the group looks like the right counterparty for a project, a mandate or a supply contract, tell us what you have in mind. We answer directly."
         />

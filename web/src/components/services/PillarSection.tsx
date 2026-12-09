@@ -93,6 +93,54 @@ export function PillarSection({ pillar }: { pillar: Pillar }) {
               ))}
             </dl>
 
+            {pillar.terms ? (
+              <Reveal delay={60}>
+                <div className="mt-12">
+                  <h3
+                    className={cn(
+                      "font-mono text-[0.5625rem] uppercase tracking-[0.22em]",
+                      tokens.label,
+                    )}
+                  >
+                    {pillar.termsHeading ?? "Three horizons"}
+                  </h3>
+                  <ol className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+                    {pillar.terms.map((term) => (
+                      <li
+                        key={term.label}
+                        className={cn("border-t pt-4", tokens.rule)}
+                      >
+                        <p
+                          className={cn(
+                            "font-mono text-[0.5rem] uppercase tracking-[0.2em]",
+                            tokens.caption,
+                          )}
+                        >
+                          {term.label}
+                        </p>
+                        <p
+                          className={cn(
+                            "mt-2 font-display text-[1rem] font-medium leading-snug tracking-[-0.01em]",
+                            tokens.strong,
+                          )}
+                        >
+                          {term.title}
+                        </p>
+                        <p
+                          className={cn(
+                            "mt-2 text-[0.8125rem] leading-[1.65]",
+                            tokens.body,
+                          )}
+                        >
+                          {term.body}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </Reveal>
+            ) : null}
+
             <Reveal delay={80}>
               <div className="mt-10">
                 <p
@@ -132,15 +180,6 @@ export function PillarSection({ pillar }: { pillar: Pillar }) {
                     className="object-cover"
                   />
                 </div>
-                <figcaption
-                  className={cn(
-                    "mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.16em]",
-                    tokens.caption,
-                  )}
-                >
-                  Illustrative imagery — to be replaced with approved Weyra
-                  photography
-                </figcaption>
               </figure>
             </Reveal>
 

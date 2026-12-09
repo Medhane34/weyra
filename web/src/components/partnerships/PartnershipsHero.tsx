@@ -13,7 +13,7 @@ export function PartnershipsHero() {
     >
       <Image
         src="/images/partnership-hero.jpg"
-        alt="Illustrative view of two engineers reviewing site drawings at a table on an active construction site"
+        alt="Two engineers reviewing site drawings at a table on an active construction site"
         fill
         priority
         sizes="100vw"

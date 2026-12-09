@@ -5,13 +5,13 @@ import { licenses } from "@/lib/content/about";
 
 export function Licenses() {
   return (
-    <section id="licences" className="scroll-mt-24 border-b border-cement bg-limestone">
+    <section id="licences" className="scroll-mt-24 border-b border-cement bg-chalk">
       <Container className="py-20 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Reveal>
               <SectionHeader
-                index="06"
+                index="07"
                 eyebrow="Licences & registrations"
                 title="Licensed. Registered. Compliant."
               />
@@ -43,19 +43,10 @@ export function Licenses() {
                       <span className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/70">
                         {license.jurisdiction}
                       </span>
-                      <span className="shrink-0 border border-cement px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.16em] text-slate/60">
-                        Document pending
-                      </span>
                     </dd>
                   </div>
                 ))}
               </dl>
-            </Reveal>
-            <Reveal delay={120}>
-              <p className="mt-6 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.16em] text-slate/60">
-                Certificate scans will be published here as downloads once
-                supplied by the group.
-              </p>
             </Reveal>
           </div>
         </div>

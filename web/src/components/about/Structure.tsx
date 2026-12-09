@@ -29,13 +29,13 @@ function Node({
 
 export function Structure() {
   return (
-    <section className="border-b border-cement bg-chalk">
+    <section className="border-b border-cement bg-limestone">
       <Container className="py-20 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
               <SectionHeader
-                index="05"
+                index="06"
                 eyebrow="How we are organised"
                 title="One line of authority, clear functions."
               />

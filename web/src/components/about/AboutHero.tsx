@@ -12,7 +12,7 @@ export function AboutHero() {
     >
       <Image
         src="/images/project-roads.jpg"
-        alt="Illustrative photograph of a paved road corridor under construction at dusk"
+        alt="A paved road corridor under construction at dusk"
         fill
         priority
         sizes="100vw"
@@ -46,12 +46,6 @@ export function AboutHero() {
               Talk to the group
             </ButtonLink>
           </div>
-        </Reveal>
-        <Reveal delay={240}>
-          <p className="mt-14 font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-limestone/45">
-            Illustrative imagery — to be replaced with approved Weyra site
-            photography
-          </p>
         </Reveal>
       </Container>
     </section>

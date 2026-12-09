@@ -11,7 +11,7 @@ export function Advantages() {
           <div className="lg:col-span-7">
             <Reveal>
               <SectionHeader
-                index="07"
+                index="08"
                 eyebrow="Why Weyra"
                 title="Why clients and partners work with us."
                 description="The same five reasons come up in every discipline, because they are structural rather than promotional."

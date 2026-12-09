@@ -42,7 +42,7 @@ export const partnerTypes: PartnerType[] = [
     title: "Suppliers & contractors",
     body: "Framework supply, subcontracting and regional distribution across Ethiopia, Uganda and South Sudan.",
     need: "Specification, volume and a delivery schedule.",
-    link: { label: "Bulk trading & supply", href: "/services#trading" },
+    link: { label: "Import & export", href: "/services#import-export" },
   },
 ];
 

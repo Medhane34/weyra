@@ -9,14 +9,14 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { pillars } from "@/lib/content/services";
 
 export const metadata: Metadata = {
-  title: "Services — Engineering, Financing, Agro-Industry & Supply | Weyra",
+  title: "Services — Studies, Import & Export, Construction, Financing & Agro | Weyra",
   description:
-    "Weyra Group delivers engineering and construction, project financing and consultancy, agro-industry at estate scale and bulk commodity supply across Ethiopia, Uganda and South Sudan.",
+    "Weyra Group delivers project study and research, import and export, engineering and construction, project financing and consultancy, and agro-industry at estate scale across Ethiopia, Uganda and South Sudan.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services — Weyra Group, East Africa",
     description:
-      "Engineering and construction, project financing, agro-industry and bulk supply, delivered by one Grade I East African group.",
+      "Project studies, import and export, engineering and construction, financing and agro-industry, delivered by one Grade I East African group.",
     type: "website",
     locale: "en_GB",
   },
@@ -34,7 +34,7 @@ export default function ServicesPage() {
         ))}
         <Advantages />
         <FinalCta
-          eyebrow="08 — Start a conversation"
+          eyebrow="09 — Start a conversation"
           title="Let’s discuss how we can support your next project."
           body="Tell us what stage you are at — a concept, a tender, a supply schedule or a site that has stalled. We will tell you plainly what we can carry and what it would take."
         />

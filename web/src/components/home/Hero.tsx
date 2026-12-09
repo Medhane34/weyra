@@ -95,17 +95,13 @@ export function Hero() {
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-cement sm:aspect-[21/9]">
               <Image
                 src="/images/hero-infrastructure.jpg"
-                alt="Illustrative view of a highway bridge under construction across a green East African valley at sunrise"
+                alt="A highway bridge under construction across a green East African valley at sunrise"
                 fill
                 priority
                 sizes="(min-width: 1400px) 1376px, 100vw"
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-slate/70">
-              Illustrative imagery — to be replaced with approved Weyra site
-              photography
-            </figcaption>
           </figure>
         </Reveal>
       </Container>

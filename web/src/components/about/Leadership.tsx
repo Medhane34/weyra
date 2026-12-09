@@ -14,16 +14,12 @@ export function Leadership() {
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-cement">
                 <Image
                   src="/images/management-one.jpeg"
-                  alt="Illustrative portrait of a Weyra group executive on a construction site, to be replaced with a photograph of the Managing Director"
+                  alt="A Weyra group executive on a construction site"
                   fill
                   sizes="(min-width: 1024px) 38vw, 100vw"
                   className="object-cover"
                 />
               </div>
-              <p className="mt-4 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.16em] text-slate/60">
-                Illustrative portrait — to be replaced with a photograph of{" "}
-                {leadership.name} before launch
-              </p>
             </Reveal>
           </div>
 

@@ -14,7 +14,7 @@ export function ServicesHero() {
     >
       <Image
         src="/images/hero-infrastructure.jpg"
-        alt="Illustrative view of a highway bridge under construction across a green East African valley at sunrise"
+        alt="A highway bridge under construction across a green East African valley at sunrise"
         fill
         priority
         sizes="100vw"
@@ -34,23 +34,24 @@ export function ServicesHero() {
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-8 max-w-2xl text-[1.0625rem] leading-[1.75] text-limestone/80">
-            One group across four disciplines: we build the works, structure the
-            finance behind them, run agro estates at scale and supply the
-            materials that hold it together. Most mandates begin with one of
-            them and grow into another.
+            One group across five services: we study a project before it is
+            built, import and export the materials and commodities it runs on,
+            construct it, structure the finance behind it and run agro estates
+            at scale. Most mandates begin with one of them and grow into
+            another.
           </p>
         </Reveal>
         <Reveal delay={180}>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <ButtonLink href="#contact">Discuss your needs</ButtonLink>
             <ButtonLink href="#what-we-offer" variant="inverse">
-              See the four pillars
+              See the five pillars
             </ButtonLink>
           </div>
         </Reveal>
 
         <Reveal delay={240}>
-          <ul className="mt-16 grid gap-px border-t border-limestone/15 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-16 grid gap-px border-t border-limestone/15 sm:grid-cols-2 lg:grid-cols-3">
             {pillars.map((pillar) => (
               <li
                 key={pillar.id}

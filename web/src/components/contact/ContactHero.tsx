@@ -12,7 +12,7 @@ export function ContactHero() {
     >
       <Image
         src="/images/contact-hero.jpg"
-        alt="Illustrative view of site drawings and a phone on a desk under a lamp at the end of a working day"
+        alt="Site drawings and a phone on a desk under a lamp at the end of a working day"
         fill
         priority
         sizes="100vw"

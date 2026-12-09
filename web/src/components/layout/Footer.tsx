@@ -6,16 +6,17 @@ const explore = [
   { label: "About the group", href: "/about" },
   { label: "What we deliver", href: "/services" },
   { label: "Selected projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Contact", href: "/contact" },
 ];
 
 const capabilities = [
+  "Project study & research",
+  "Import & export",
   "Engineering & construction",
   "Project financing",
   "Agro-industry",
-  "Bulk trading & supply",
-  "Mining & energy ventures",
 ];
 
 export function Footer() {
@@ -111,9 +112,6 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-limestone/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-limestone/50">
             © 2026 {contact.company}
-          </p>
-          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-limestone/50">
-            Licences & registrations — placeholders pending documents
           </p>
         </div>
       </Container>

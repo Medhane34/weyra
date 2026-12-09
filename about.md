@@ -242,3 +242,18 @@ Convert engaged readers into conversations.
 ---
 
 Would you like me to continue with the **Services** page next?
+---
+
+## Client feedback — round 1 (implemented)
+
+- **Added a Management team section (`#management`)**, index 05, between the Managing Director's message and the organisational structure: three director profiles — Projects & Engineering, Finance & Administration, Commercial & Agro-Industry — each with a role, a focus line and a short remit.
+- Placeholders in place until the group supplies them: member names read “Name to confirm” (dashed-gold, with the reason in a tooltip) and each card carries a monogram plate marked “Portrait pending”. Nothing invents a person.
+- Section numbering shifted: Structure is now 06, Licences 07, closing CTA 08. Backgrounds alternate limestone/chalk so the new band reads as its own section.
+
+## Management team — supplied (implemented)
+
+- Names and titles confirmed by the group: **Biniyam Mulugeta** (Project Managing Director), **Yonatan Hailu** (Finance Manager), **Biruk Seyoum** (International Affairs & Director Advisor). Order follows the group's own listing; each card's focus line and two-line remit were rewritten to match the real title.
+- Portraits supplied for Yonatan Hailu and Biruk Seyoum, stored in `web/public/images/management/` and renamed to kebab-case (`yonatan-hailu.jpeg`, `biruk-seyoum.jpeg`) to match the rest of the asset folder.
+- Portrait plates moved from 4:3 landscape to 4:5 portrait, so the supplied photographs crop to the subject instead of cutting heads off.
+- Biniyam Mulugeta keeps a monogram plate (`BM`) marked “Portrait pending” until his photograph arrives; names are no longer marked as placeholders.
+- Section title changed from “Three directors, three functions…” to “Three offices, one line of authority.” — one of the three is a Finance Manager, not a director.

@@ -13,7 +13,7 @@ export function ProjectsHero() {
     >
       <Image
         src="/images/project-hero.jpg"
-        alt="Illustrative view of a construction site at first light, with a tower crane and a building frame against the dawn sky"
+        alt="A construction site at first light, with a tower crane and a building frame against the dawn sky"
         fill
         priority
         sizes="100vw"

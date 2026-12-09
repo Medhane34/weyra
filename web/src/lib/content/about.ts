@@ -88,6 +88,52 @@ export const leadership = {
   ],
 };
 
+export interface TeamMember {
+  number: string;
+  initials: string;
+  name: string;
+  role: string;
+  focus: string;
+  body: string;
+  /** Portrait in /public/images/management; omitted until the group supplies one. */
+  image?: string;
+}
+
+export const management = {
+  eyebrow: "Management team",
+  title: "Three offices, one line of authority.",
+  description:
+    "The group's functions report through these three offices. Each holds a share of the same standard: what is committed to a client is delivered, and what is reported to a lender or a board is true.",
+  members: [
+    {
+      number: "01",
+      initials: "BM",
+      name: "Biniyam Mulugeta",
+      role: "Project Managing Director",
+      focus: "Delivery & programme control",
+      body: "Leads project delivery across the group: scope and programme, site supervision, quality and the reporting that keeps a client, a consultant and a lender on the same schedule.",
+    },
+    {
+      number: "02",
+      initials: "YH",
+      name: "Yonatan Hailu",
+      role: "Finance Manager",
+      focus: "Capital, treasury & reporting",
+      body: "Holds treasury and project financing, accounting and procurement — the drawdown schedules, certifications and reporting a lender, board or ministry asks for.",
+      image: "/images/management/yonatan-hailu.jpeg",
+    },
+    {
+      number: "03",
+      initials: "BS",
+      name: "Biruk Seyoum",
+      role: "International Affairs & Director Advisor",
+      focus: "International relations & advisory",
+      body: "Handles the group's international relationships and advises the directors on cross-border work: partner and counterparty engagement, and the agreements behind regional supply and project contracts.",
+      image: "/images/management/biruk-seyoum.jpeg",
+    },
+  ] satisfies TeamMember[],
+};
+
 export interface StructureFunction {
   label: string;
   title: string;

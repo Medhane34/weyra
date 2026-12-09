@@ -14,7 +14,7 @@ export function AgroEstates() {
     >
       <Image
         src="/images/project-agro.jpg"
-        alt="Aerial illustrative view of an irrigated agricultural estate in the Ethiopian highlands"
+        alt="Aerial view of an irrigated agricultural estate in the Ethiopian highlands"
         fill
         sizes="100vw"
         className="absolute inset-0 -z-10 object-cover"

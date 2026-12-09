@@ -30,6 +30,14 @@ export const enquiryGuidance: EnquiryGuidance[] = [
     placeholder: "Project, capital required, stage, security or offtake.",
   },
   {
+    type: "Project study & research",
+    desk: "the studies desk",
+    include:
+      "So the studies desk can answer in one reply, include: the project, its location, the decision the study has to support and when you need the report.",
+    placeholder:
+      "Project, location, the decision the study supports, deadline.",
+  },
+  {
     type: "Agro-industry",
     desk: "the agro desk",
     include:
@@ -37,11 +45,12 @@ export const enquiryGuidance: EnquiryGuidance[] = [
     placeholder: "Crop, hectares or tonnage, location, your role.",
   },
   {
-    type: "Bulk trading & supply",
-    desk: "the supply desk",
+    type: "Import & export",
+    desk: "the import and export desk",
     include:
-      "So the supply desk can answer in one reply, include: material, quantity, delivery point and the window you need it in.",
-    placeholder: "Material, quantity, delivery point, delivery window.",
+      "So the import and export desk can answer in one reply, include: the product, quantity, origin and destination, the delivery terms you work to and the window you need it in.",
+    placeholder:
+      "Product, quantity, origin and destination, delivery terms, window.",
   },
   {
     type: "Partnership",
@@ -174,16 +183,22 @@ export const desks: DeskRow[] = [
     linkLabel: "Financing",
   },
   {
+    enquiry: "Project studies & research",
+    desk: "Projects & engineering",
+    href: "/services#research",
+    linkLabel: "Studies",
+  },
+  {
     enquiry: "Agro-industry & estates",
     desk: "Commercial & agro-industry",
     href: "/services#agro",
     linkLabel: "Agro",
   },
   {
-    enquiry: "Bulk supply & distribution",
+    enquiry: "Import & export",
     desk: "Commercial & trading",
-    href: "/services#trading",
-    linkLabel: "Trading",
+    href: "/services#import-export",
+    linkLabel: "Import & export",
   },
   {
     enquiry: "Partnerships & institutional",

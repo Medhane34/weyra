@@ -52,32 +52,58 @@ export interface Service {
 export const services: Service[] = [
   {
     number: "01",
+    title: "Project Study & Research",
+    description:
+      "Feasibility, market and technical studies for large projects — demand, site, cost and delivery tested before construction is committed.",
+    capabilities: [
+      "Market & demand studies",
+      "Technical feasibility",
+      "Cost & financial modelling",
+      "Lender-ready reports",
+    ],
+    href: "/services#research",
+  },
+  {
+    number: "02",
+    title: "Import & Export",
+    description:
+      "Commodity lines in and out of the region: cement, bitumen, sugar, seed oils and steel imported; coffee, oilseeds and spices exported and documented.",
+    capabilities: [
+      "Cement & bitumen",
+      "Sugar & seed oils",
+      "Metals & steel",
+      "Export commodities",
+    ],
+    href: "/services#import-export",
+  },
+  {
+    number: "03",
     title: "Engineering & Construction",
     description:
-      "Grade I general contractor for roads, bridges, rail, universities and real estate — with construction management and consultancy in-house.",
+      "Grade I general contractor for roads, dams, bridges, universities and real estate — with construction management and consultancy in-house.",
     capabilities: [
-      "Roads, highways & dry ports",
+      "Roads & highways",
+      "Dams & water infrastructure",
       "Bridges & transport structures",
       "Universities & public buildings",
-      "Real estate & smart city development",
     ],
     href: "/services#engineering",
   },
   {
-    number: "02",
+    number: "04",
     title: "Project Financing & Consultancy",
     description:
-      "Feasibility studies, financial structuring and mobilisation of capital for public and private projects, from concept note to financial close.",
+      "Financial structuring and mobilisation across long, medium and short-term horizons — the short term covering the three to twelve months a contract runs from award to settlement.",
     capabilities: [
       "Feasibility & design studies",
       "Finance mobilisation",
+      "Short, medium & long term",
       "Project structuring & advisory",
-      "Construction management",
     ],
     href: "/services#financing",
   },
   {
-    number: "03",
+    number: "05",
     title: "Agro-Industry",
     description:
       "Integrated crop development across the Ethiopian highlands — coffee, cotton, palm oil, rice, sesame and spices, with processing and export in view.",
@@ -88,19 +114,6 @@ export const services: Service[] = [
       "Processing & value addition",
     ],
     href: "/services#agro",
-  },
-  {
-    number: "04",
-    title: "Bulk Trading & Supply",
-    description:
-      "Imported construction materials and food commodities supplied in bulk and retail to governments, NGOs and contractors across the region.",
-    capabilities: [
-      "Cement (OPC / PPC)",
-      "Bitumen, all grades",
-      "Reinforcement bar & aluminium",
-      "Seed oils & food commodities",
-    ],
-    href: "/services#trading",
   },
 ];
 
@@ -129,7 +142,7 @@ export const featuredProjects: Project[] = [
       "Profile states a 300M figure on one page and a 417M subcontract on another; publishing 417M within the 869M programme.",
     image: "/images/project-university.jpg",
     imageAlt:
-      "Illustrative view of a multi-storey university building under construction, with scaffolding and a tower crane",
+      "A multi-storey university building under construction, with scaffolding and a tower crane",
   },
   {
     id: "roads-dry-port",
@@ -143,7 +156,7 @@ export const featuredProjects: Project[] = [
       "Client to confirm scope, contract value and completion status before publication.",
     image: "/images/project-roads.jpg",
     imageAlt:
-      "Illustrative view of a newly paved highway running toward a dry port container yard",
+      "A newly paved highway running toward a dry port container yard",
   },
   {
     id: "agro-estates",
@@ -157,7 +170,7 @@ export const featuredProjects: Project[] = [
       "Profile labels the USD 5B as programme value; client to confirm it is not presented as completed investment.",
     image: "/images/project-agro.jpg",
     imageAlt:
-      "Aerial illustrative view of an irrigated agricultural estate in the Ethiopian highlands",
+      "Aerial view of an irrigated agricultural estate in the Ethiopian highlands",
   },
 ];
 

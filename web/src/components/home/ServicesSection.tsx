@@ -14,7 +14,7 @@ export function ServicesSection() {
               <SectionHeader
                 index="02"
                 eyebrow="What we deliver"
-                title="Four capabilities, one accountable group."
+                title="Five services, one accountable group."
               />
             </Reveal>
           </div>
@@ -22,14 +22,14 @@ export function ServicesSection() {
             <Reveal delay={80}>
               <p className="max-w-sm text-[0.9375rem] leading-[1.75] text-slate">
                 Most clients meet us through one of these. The advantage is what
-                sits behind it: a group that can finance a project, build it and
-                supply the materials.
+                sits behind it: a group that can study a project, finance it,
+                build it and supply the materials.
               </p>
             </Reveal>
           </div>
         </div>
 
-        <ul className="mt-12 grid border-t border-cement sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid border-t border-cement sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <li
               key={service.number}

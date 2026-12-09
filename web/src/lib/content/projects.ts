@@ -104,7 +104,7 @@ export const projects: Project[] = [
     },
     image: "/images/project-university.jpg",
     imageAlt:
-      "Illustrative view of a multi-storey university building under construction, with scaffolding and a tower crane",
+      "A multi-storey university building under construction, with scaffolding and a tower crane",
   },
   {
     id: "roads-dry-port",
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     },
     image: "/images/project-roads.jpg",
     imageAlt:
-      "Illustrative view of a newly paved highway running toward a dry port container yard",
+      "A newly paved highway running toward a dry port container yard",
   },
   {
     id: "agro-estates",
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     },
     image: "/images/project-agro.jpg",
     imageAlt:
-      "Aerial illustrative view of an irrigated agricultural estate in the Ethiopian highlands",
+      "Aerial view of an irrigated agricultural estate in the Ethiopian highlands",
   },
   {
     id: "real-estate",
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     },
     image: "/images/project-real-estate.jpg",
     imageAlt:
-      "Illustrative view of a mid-rise commercial building under construction behind scaffolding in an East African city",
+      "A mid-rise commercial building under construction behind scaffolding in an East African city",
   },
   {
     id: "supply-programme",
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     },
     image: "/images/service-supply.jpg",
     imageAlt:
-      "Illustrative view of a bulk materials yard with stacked cement, reinforcement bar and a loading truck",
+      "A bulk materials yard with stacked cement, reinforcement bar and a loading truck",
   },
 ];
 
