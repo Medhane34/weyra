@@ -26,14 +26,30 @@ export function Footer() {
       <Container className="py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block" aria-label="Weyra Group — home">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-4"
+              aria-label="Weyra Engineering and General Trading Ltd — home"
+            >
               <Image
-                src="/images/weyra-logo-lockup.png"
-                alt="Weyra Engineering and General Trading Ltd"
-                width={538}
-                height={469}
-                className="h-32 w-auto bg-white p-2"
+                src="/images/weyra-logo-mark-light.png"
+                alt=""
+                width={357}
+                height={278}
+                className="h-14 w-auto sm:h-16"
               />
+              <span
+                aria-hidden="true"
+                className="h-12 w-px bg-gold/60 sm:h-14"
+              />
+              <span className="flex flex-col gap-2">
+                <span className="font-display text-[1.5rem] font-semibold uppercase leading-none tracking-[0.16em] text-limestone sm:text-[1.75rem]">
+                  Weyra
+                </span>
+                <span className="max-w-[13rem] font-mono text-[0.5rem] uppercase leading-[1.6] tracking-[0.14em] text-limestone/60">
+                  Engineering and General Trading Ltd
+                </span>
+              </span>
             </Link>
             <p className="mt-6 font-serif text-xl italic leading-snug text-limestone/90">
               “Making our common dreams real.”

@@ -11,20 +11,40 @@ const glance = [
   { label: "Market access", value: "COMESA · AGOA" },
 ];
 
+const marks = [
+  "Grade I general contractor",
+  "Three East African markets",
+  "One integrated group",
+];
+
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="border-b border-cement">
-      <Container className="pt-14 pb-10 lg:pt-20 lg:pb-14">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <section
+      data-surface="dark"
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden bg-ink text-limestone"
+    >
+      <Image
+        src="/images/hero-infrastructure.jpg"
+        alt="A highway bridge under construction across a green East African valley at sunrise"
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 -z-10 object-cover object-center"
+      />
+      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
+
+      <Container className="pt-16 pb-14 lg:pt-24 lg:pb-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow>Weyra Group · East Africa</Eyebrow>
+              <Eyebrow tone="inverse">Weyra Group · East Africa</Eyebrow>
             </Reveal>
 
             <Reveal delay={60}>
               <h1
                 id="hero-heading"
-                className="mt-8 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-medium leading-[0.94] tracking-[-0.035em] text-ink"
+                className="mt-8 font-display text-[clamp(2.6rem,6.2vw,5rem)] font-medium leading-[0.94] tracking-[-0.035em] text-limestone"
               >
                 Building East
                 <br />
@@ -33,7 +53,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={120}>
-              <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.7] text-slate sm:text-lg">
+              <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.7] text-limestone/80 sm:text-lg">
                 Engineering and construction, project financing, large-scale
                 agro-industry and bulk commodity supply — delivered by one
                 Grade I group across Ethiopia, Uganda and South Sudan.
@@ -43,17 +63,34 @@ export function Hero() {
             <Reveal delay={180}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <ButtonLink href="#contact">Discuss a project</ButtonLink>
-                <ButtonLink href="#projects" variant="outline">
+                <ButtonLink href="#projects" variant="inverse">
                   Explore our projects
                 </ButtonLink>
               </div>
             </Reveal>
+
+            <Reveal delay={240}>
+              <ul className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-limestone/15 pt-6">
+                {marks.map((mark, index) => (
+                  <li
+                    key={mark}
+                    className={
+                      index === 0
+                        ? "font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-gold"
+                        : "font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-limestone/55"
+                    }
+                  >
+                    {mark}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-5 lg:pl-8">
-            <Reveal delay={240}>
-              <div className="border border-cement bg-chalk p-6 lg:mt-2">
-                <p className="font-mono text-[0.5625rem] uppercase tracking-[0.22em] text-slate">
+          <div className="lg:col-span-4 lg:col-start-9">
+            <Reveal delay={300}>
+              <div className="border border-limestone/20 bg-ink/45 p-6 backdrop-blur-sm lg:mt-2">
+                <p className="font-mono text-[0.5625rem] uppercase tracking-[0.22em] text-limestone/50">
                   Group at a glance
                 </p>
                 <dl className="mt-5">
@@ -63,23 +100,23 @@ export function Hero() {
                       className={
                         index === 0
                           ? "py-3"
-                          : "border-t border-cement py-3"
+                          : "border-t border-limestone/15 py-3"
                       }
                     >
-                      <dt className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-slate/70">
+                      <dt className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-limestone/45">
                         {row.label}
                       </dt>
-                      <dd className="mt-1.5 text-[0.875rem] leading-snug text-ink">
+                      <dd className="mt-1.5 text-[0.875rem] leading-snug text-limestone">
                         {row.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-5 border-t border-cement pt-5">
-                  <p className="font-serif text-xl italic leading-snug text-ink">
+                <div className="mt-5 border-t border-limestone/15 pt-5">
+                  <p className="font-serif text-xl italic leading-snug text-limestone">
                     “Making our common dreams real.”
                   </p>
-                  <p className="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-slate/70">
+                  <p className="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-limestone/45">
                     Company motto
                   </p>
                 </div>
@@ -87,23 +124,6 @@ export function Hero() {
             </Reveal>
           </div>
         </div>
-      </Container>
-
-      <Container className="pb-16 lg:pb-20">
-        <Reveal distance={20}>
-          <figure>
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cement sm:aspect-[21/9]">
-              <Image
-                src="/images/hero-infrastructure.jpg"
-                alt="A highway bridge under construction across a green East African valley at sunrise"
-                fill
-                priority
-                sizes="(min-width: 1400px) 1376px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </figure>
-        </Reveal>
       </Container>
     </section>
   );

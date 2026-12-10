@@ -88,6 +88,46 @@
   }
 
   /*
+   * Home hero scrim. Dark ink behind the headline, opening up to the
+   * photograph on the right so the image still reads.
+   */
+  .hero-scrim {
+    background:
+      linear-gradient(
+        100deg,
+        rgba(8, 28, 56, 0.95) 0%,
+        rgba(8, 28, 56, 0.86) 42%,
+        rgba(8, 28, 56, 0.55) 72%,
+        rgba(8, 28, 56, 0.4) 100%
+      ),
+      linear-gradient(
+        to top,
+        rgba(8, 28, 56, 0.95) 0%,
+        rgba(8, 28, 56, 0) 45%
+      );
+  }
+
+  /*
+   * Logo lockup. The navy mark is used on light surface, the knockout mark on
+   * dark, so the logo needs no plate behind it in either theme.
+   */
+  .logo-mark {
+    display: block;
+  }
+
+  .logo-mark-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .logo-mark {
+    display: none;
+  }
+
+  [data-theme="dark"] .logo-mark-light {
+    display: block;
+  }
+
+  /*
    * Contact form prompt. Remounted on enquiry type change so the new guidance
    * fades in rather than snapping, with no height jump in the field beneath.
    */

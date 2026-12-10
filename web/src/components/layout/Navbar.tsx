@@ -17,19 +17,40 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-cement bg-limestone">
       <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Weyra Group — home">
+        <Link
+          href="/"
+          className="group flex shrink-0 items-center gap-3"
+          aria-label="Weyra Engineering and General Trading Ltd — home"
+        >
           <Image
             src="/images/weyra-logo-mark.png"
-            alt="Weyra Engineering and General Trading Ltd"
+            alt=""
             width={402}
             height={323}
             priority
-            sizes="96px"
-            className="h-11 w-auto bg-white p-1 sm:h-12"
+            sizes="72px"
+            className="logo-mark h-10 w-auto sm:h-11"
           />
-          <span className="hidden flex-col gap-1 font-mono text-[0.5rem] uppercase leading-none tracking-[0.28em] text-slate sm:flex">
-            <span>Group</span>
-            <span>East Africa</span>
+          <Image
+            src="/images/weyra-logo-mark-light.png"
+            alt=""
+            width={357}
+            height={278}
+            priority
+            sizes="72px"
+            className="logo-mark-light h-10 w-auto sm:h-11"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden h-9 w-px bg-gold/70 sm:block"
+          />
+          <span className="flex flex-col gap-1.5">
+            <span className="font-display text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.2em] text-ink sm:text-[1.0625rem]">
+              Weyra
+            </span>
+            <span className="hidden font-mono text-[0.4375rem] uppercase leading-none tracking-[0.14em] text-slate lg:block">
+              Engineering and General Trading Ltd
+            </span>
           </span>
         </Link>
 
