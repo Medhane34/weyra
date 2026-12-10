@@ -142,7 +142,7 @@
     padding: 1.5rem;
     background-color: #0a0e2a;
     color: #f5f2ea;
-    animation: intro-out 700ms cubic-bezier(0.4, 0, 0.2, 1) 5000ms forwards;
+    animation: intro-out 800ms cubic-bezier(0.4, 0, 0.2, 1) 9200ms forwards;
   }
 
   .intro[data-skipping="true"] {
@@ -172,7 +172,7 @@
     height: 3.25rem;
     background-color: #c49a3f;
     transform: scaleY(0);
-    animation: intro-rule 550ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms
+    animation: intro-rule 600ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms
       forwards;
   }
 
@@ -198,27 +198,27 @@
     display: inline-block;
     opacity: 0;
     transform: translate3d(0, 0.12em, 0);
-    animation: intro-letter 320ms ease forwards;
+    animation: intro-letter 400ms ease forwards;
   }
 
   .intro-letter:nth-child(1) {
-    animation-delay: 700ms;
-  }
-
-  .intro-letter:nth-child(2) {
-    animation-delay: 800ms;
-  }
-
-  .intro-letter:nth-child(3) {
     animation-delay: 900ms;
   }
 
+  .intro-letter:nth-child(2) {
+    animation-delay: 1020ms;
+  }
+
+  .intro-letter:nth-child(3) {
+    animation-delay: 1140ms;
+  }
+
   .intro-letter:nth-child(4) {
-    animation-delay: 1000ms;
+    animation-delay: 1260ms;
   }
 
   .intro-letter:nth-child(5) {
-    animation-delay: 1100ms;
+    animation-delay: 1380ms;
   }
 
   /*
@@ -236,7 +236,7 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: rgb(245 242 234 / 0.72);
-    animation: intro-type 1500ms steps(35, end) 1400ms forwards;
+    animation: intro-type 2400ms steps(35, end) 2200ms forwards;
   }
 
   .intro-name::after {
@@ -247,7 +247,7 @@
     bottom: 0;
     width: 1px;
     background-color: #c49a3f;
-    animation: intro-caret 450ms steps(1, end) 2950ms 3 forwards;
+    animation: intro-caret 450ms steps(1, end) 4800ms 3 forwards;
   }
 
   .intro-foot {
@@ -257,7 +257,7 @@
     width: 100%;
     height: 0.4375rem;
     opacity: 0;
-    animation: intro-fade 400ms ease 2900ms forwards;
+    animation: intro-fade 500ms ease 4600ms forwards;
   }
 
   .intro-line {
@@ -267,7 +267,7 @@
     background-color: #c49a3f;
     transform: scaleX(0);
     transform-origin: left center;
-    animation: intro-line 700ms cubic-bezier(0.22, 0.61, 0.36, 1) 3000ms
+    animation: intro-line 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) 4800ms
       forwards;
   }
 
@@ -282,19 +282,19 @@
     height: 0.375rem;
     background-color: #c49a3f;
     transform: skewX(-24deg) scaleY(0);
-    animation: intro-slash 320ms ease forwards;
+    animation: intro-slash 400ms ease forwards;
   }
 
   .intro-slash:nth-child(1) {
-    animation-delay: 3500ms;
+    animation-delay: 5800ms;
   }
 
   .intro-slash:nth-child(2) {
-    animation-delay: 3650ms;
+    animation-delay: 6000ms;
   }
 
   .intro-slash:nth-child(3) {
-    animation-delay: 3800ms;
+    animation-delay: 6200ms;
   }
 
   .intro-motto {
@@ -308,7 +308,7 @@
     font-style: italic;
     color: rgb(245 242 234 / 0.55);
     opacity: 0;
-    animation: intro-fade 500ms ease 3600ms forwards;
+    animation: intro-fade 600ms ease 6000ms forwards;
   }
 
   .intro-skip {
@@ -395,7 +395,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .intro {
-      animation: intro-out 350ms ease 1500ms forwards;
+      animation: intro-out 350ms ease 2000ms forwards;
     }
 
     .intro-mark,
