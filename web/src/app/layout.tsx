@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { Intro } from "@/components/layout/Intro";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -52,7 +53,17 @@ export default function RootLayout({
       className={`${archivo.variable} ${inter.variable} ${plexMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-limestone font-sans text-ink">
-        <Providers>{children}</Providers>
+        {/* Runs before the intro paints, so a return visit never sees it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('weyra-intro-seen')){document.documentElement.dataset.intro='skip'}}catch(e){}",
+          }}
+        />
+        <Providers>
+          <Intro />
+          {children}
+        </Providers>
       </body>
     </html>
   );

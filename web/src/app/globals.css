@@ -128,6 +128,312 @@
   }
 
   /*
+   * Site intro. A navy screen with the logo mark and the company name. The
+   * timing lives in CSS with a fixed end, so the screen clears even if the
+   * script never runs. The colours are fixed: the intro is navy on purpose in
+   * both themes.
+   */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background-color: #0a0e2a;
+    color: #f5f2ea;
+    animation: intro-out 450ms cubic-bezier(0.4, 0, 0.2, 1) 1850ms forwards;
+  }
+
+  .intro[data-skipping="true"] {
+    animation: intro-out 200ms ease forwards;
+  }
+
+  html[data-intro="skip"] .intro {
+    display: none;
+  }
+
+  .intro-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  .intro-mark {
+    height: 3.5rem;
+    width: auto;
+    opacity: 0;
+    animation: intro-fade 500ms ease forwards;
+  }
+
+  .intro-rule {
+    width: 1px;
+    height: 3.25rem;
+    background-color: #c49a3f;
+    transform: scaleY(0);
+    animation: intro-rule 450ms cubic-bezier(0.22, 0.61, 0.36, 1) 350ms
+      forwards;
+  }
+
+  .intro-lockup {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .intro-word {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .intro-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.12em, 0);
+    animation: intro-letter 260ms ease forwards;
+  }
+
+  .intro-letter:nth-child(1) {
+    animation-delay: 500ms;
+  }
+
+  .intro-letter:nth-child(2) {
+    animation-delay: 570ms;
+  }
+
+  .intro-letter:nth-child(3) {
+    animation-delay: 640ms;
+  }
+
+  .intro-letter:nth-child(4) {
+    animation-delay: 710ms;
+  }
+
+  .intro-letter:nth-child(5) {
+    animation-delay: 780ms;
+  }
+
+  /*
+   * The company name types out one letter at a time. The width is 35ch because
+   * the string is 35 characters in a monospaced face. Change both together.
+   */
+  .intro-name {
+    position: relative;
+    display: block;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(245 242 234 / 0.72);
+    animation: intro-type 700ms steps(35, end) 950ms forwards;
+  }
+
+  .intro-name::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #c49a3f;
+    animation: intro-caret 400ms steps(1, end) 1650ms 3 forwards;
+  }
+
+  .intro-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 0.4375rem;
+    opacity: 0;
+    animation: intro-fade 300ms ease 1500ms forwards;
+  }
+
+  .intro-line {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background-color: #c49a3f;
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: intro-line 400ms cubic-bezier(0.22, 0.61, 0.36, 1) 1550ms
+      forwards;
+  }
+
+  .intro-slashes {
+    display: flex;
+    gap: 0.1875rem;
+  }
+
+  .intro-slash {
+    display: block;
+    width: 0.1875rem;
+    height: 0.375rem;
+    background-color: #c49a3f;
+    transform: skewX(-24deg) scaleY(0);
+    animation: intro-slash 240ms ease forwards;
+  }
+
+  .intro-slash:nth-child(1) {
+    animation-delay: 1650ms;
+  }
+
+  .intro-slash:nth-child(2) {
+    animation-delay: 1740ms;
+  }
+
+  .intro-slash:nth-child(3) {
+    animation-delay: 1830ms;
+  }
+
+  .intro-motto {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    font-family: var(--font-serif);
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(245 242 234 / 0.55);
+    opacity: 0;
+    animation: intro-fade 400ms ease 1550ms forwards;
+  }
+
+  .intro-skip {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(245 242 234 / 0.45);
+    opacity: 0;
+    animation: intro-fade 400ms ease 300ms forwards;
+    transition: color 200ms ease;
+  }
+
+  .intro-skip:hover {
+    color: #f5f2ea;
+  }
+
+  @keyframes intro-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes intro-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes intro-letter {
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes intro-rule {
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* 35 characters, plus the letter-spacing that each of them carries. */
+  @keyframes intro-type {
+    to {
+      width: calc(35ch + 6.3em);
+    }
+  }
+
+  @keyframes intro-caret {
+    50% {
+      background-color: transparent;
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes intro-line {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes intro-slash {
+    to {
+      transform: skewX(-24deg) scaleY(1);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .intro-mark {
+      height: 2.75rem;
+    }
+
+    .intro-word {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro {
+      animation: intro-out 350ms ease 450ms forwards;
+    }
+
+    .intro-mark,
+    .intro-letter,
+    .intro-foot,
+    .intro-line,
+    .intro-motto,
+    .intro-skip {
+      animation: none;
+      opacity: 1;
+    }
+
+    .intro-name {
+      animation: none;
+      width: auto;
+    }
+
+    .intro-name::after {
+      animation: none;
+      background-color: transparent;
+    }
+
+    .intro-rule {
+      animation: none;
+      transform: none;
+    }
+
+    .intro-line {
+      transform: none;
+    }
+
+    .intro-slash {
+      animation: none;
+      transform: skewX(-24deg);
+    }
+  }
+
+  /*
    * Contact form prompt. Remounted on enquiry type change so the new guidance
    * fades in rather than snapping, with no height jump in the field beneath.
    */
