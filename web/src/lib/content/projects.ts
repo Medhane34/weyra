@@ -64,7 +64,7 @@ export const projectStats: ProjectFigure[] = [
   },
   {
     label: "Land under agro development",
-    value: "≈62,000 ha",
+    value: "≈6200 ha",
     note:
       "Client to confirm: 1,000 ha Mizan + 6,000 ha Gambela + 10,000 ha Somali + ~45,000 ha Somali/Afar.",
   },
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     figures: [
       {
         label: "Land under development",
-        value: "≈62,000 ha",
+        value: "≈600 ha",
         note:
           "Client to confirm: 1,000 ha Mizan + 6,000 ha Gambela + 10,000 ha Somali + ~45,000 ha Somali/Afar.",
       },
@@ -272,21 +272,21 @@ export const estates: Estate[] = [
     id: "gambela",
     name: "Gambela",
     region: "Gambela",
-    size: "6,000 ha",
+    size: "600 ha",
     crops: "Rice · sesame",
   },
   {
     id: "somali",
     name: "Somali",
     region: "Somali Region",
-    size: "10,000 ha",
+    size: "1000 ha",
     crops: "Cotton · palm oil · rubber",
   },
   {
     id: "somali-afar",
     name: "Somali / Afar",
     region: "Somali & Afar",
-    size: "≈45,000 ha",
+    size: "≈4500 ha",
     sizeNote:
       "Profile describes roughly 45,000 ha across Somali and Afar; the split between the two regions is to be confirmed.",
     crops: "Mixed crop · dairy · fattening",
